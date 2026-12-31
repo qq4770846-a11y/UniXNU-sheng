@@ -73,6 +73,12 @@ jobs:
           path: device
           submodules: recursive
 
+      - name: Use patched ShengUfs
+        run: |
+          cd device/drivers/ShengUfs
+          git fetch origin
+          git checkout 01f40630f3866a548cccf7594a1931d7103bc43d
+
       - name: resolve refs and build paths
         id: refs
         env:
