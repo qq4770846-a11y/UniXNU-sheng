@@ -179,13 +179,6 @@ jobs:
           path: UniXNU
           submodules: recursive
 
-      - name: Use patched ShengUfs
-        run: |
-          cd UniXNU/drivers/ShengUfs
-          git fetch https://github.com/qq4770846-a11y/ShengUfs.git 01f40630f3866a548cccf7594a1931d7103bc43d
-          git checkout FETCH_HEAD
-          grep -n 'wanted' RootLayout.h
-
       - uses: actions/checkout@v4
         with:
           repository: UniXNU/NativeMetal
@@ -331,6 +324,11 @@ jobs:
           if not path.is_file() and os.environ['INIT_DATA'] != 'true':
               raise SystemExit('No saved seed. Supply the ORIGINAL seed for an existing installation, or select init_data for a FIRST installation')
           PY
+
+      - name: Patch ShengUfs partition name
+        run: |
+          sed -i '' 's/static const char wanted\[\] = "userdata";/static const char wanted[] = "macos";/' device/drivers/ShengUfs/RootLayout.h
+          grep -n 'wanted' device/drivers/ShengUfs/RootLayout.h
 
       - name: package
         working-directory: device
