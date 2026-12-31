@@ -73,12 +73,6 @@ jobs:
           path: device
           submodules: recursive
 
-      - name: Use patched ShengUfs
-        run: |
-          cd device/drivers/ShengUfs
-          git fetch origin
-          git checkout 01f40630f3866a548cccf7594a1931d7103bc43d
-
       - name: resolve refs and build paths
         id: refs
         env:
@@ -184,6 +178,14 @@ jobs:
           ref: ${{ steps.refs.outputs.unixnu_ref }}
           path: UniXNU
           submodules: recursive
+
+      - name: Use patched ShengUfs
+        run: |
+          cd UniXNU/drivers/ShengUfs
+          git fetch https://github.com/qq4770846-a11y/ShengUfs.git 01f40630f3866a548cccf7594a1931d7103bc43d
+          git checkout FETCH_HEAD
+          grep -n 'wanted' RootLayout.h
+
       - uses: actions/checkout@v4
         with:
           repository: UniXNU/NativeMetal
